@@ -133,7 +133,7 @@ const parser = createParser({
     ...createSimpleInlineHandlers(["bold", "italic", "underline"]),
     ...createPipeHandlers({
       link: {
-        inline: (args) => ({
+        inline: (args, ctx) => ({
           type: "link",
           url: args.text(0),
           value: args.materializedTailTokens(1),

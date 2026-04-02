@@ -45,7 +45,7 @@ export const parser = createParser({
         // Pipe: $$link(url | display text)$$
         ...createPipeHandlers({
             link: {
-                inline: (args) => ({
+                inline: (args, ctx) => ({
                     type: "link",
                     url: args.text(0, "#"),
                     value: args.materializedTailTokens(1),

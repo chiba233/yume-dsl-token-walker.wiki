@@ -62,14 +62,14 @@ export const parser = createParser({
         ...createSimpleBlockHandlers(["speaker"]),
         ...createPipeHandlers({
             color: {
-                inline: (args) => ({
+                inline: (args, ctx) => ({
                     type: "color",
                     hex: args.text(0, "#ffffff"),
                     value: args.materializedTailTokens(1),
                 }),
             },
             wait: {
-                inline: (args) => ({
+                inline: (args, ctx) => ({
                     type: "wait",
                     ms: parseInt(args.text(0, "0"), 10) || 0,
                     value: "",
