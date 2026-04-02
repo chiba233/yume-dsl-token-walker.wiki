@@ -191,28 +191,29 @@ const subtitle = flattenText(tokens);
 If your `speaker` handler needs to fetch a portrait from a CDN:
 
 ```ts
-import { interpretTokensAsync, collectNodesAsync, createRuleset } from "yume-dsl-token-walker";
+import type { AsyncInterpretRuleset } from "yume-dsl-token-walker";
+import { interpretTokensAsync, collectNodesAsync } from "yume-dsl-token-walker";
 
-const asyncRuleset = createRuleset<DialogueCommand, void>({
+const asyncRuleset: AsyncInterpretRuleset<DialogueCommand, void> = {
     createText: (text) => ({ kind: "text", value: text }),
     interpret: async (token, helpers) => {
         if (token.type === "speaker") {
             const name = typeof token.arg === "string" ? token.arg : "???";
             // Could fetch portrait URL here:
             // const portrait = await fetch(`/api/portraits/${name}`);
+            const children: DialogueCommand[] = [];
+            for await (const child of helpers.interpretChildren(token.value)) {
+                children.push(child);
+            }
             return {
                 type: "nodes",
-                nodes: [{
-                    kind: "speaker",
-                    name,
-                    children: Array.from(helpers.interpretChildren(token.value)),
-                }],
+                nodes: [{ kind: "speaker", name, children }],
             };
         }
         // ... other handlers
         return { type: "unhandled" };
     },
-});
+};
 
 const commands = await collectNodesAsync(
     interpretTokensAsync(parser.parse(dslSource), asyncRuleset, undefined),

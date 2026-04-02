@@ -121,7 +121,7 @@ try {
 } catch (error) {
   // one of the lint rules itself failed
   // error.message includes the rule id
-  // error.cause is the original error
+  // error.cause is the original error (when it was an Error instance)
 }
 ```
 
@@ -138,11 +138,10 @@ const noEmptyTag: LintRule = {
   id: "no-empty-tag",
   severity: "warning",
   check: (ctx) => {
-    ctx.findAll(ctx.tree, (node) => {
+    ctx.walk(ctx.tree, (node) => {
       if (node.type === "inline" && node.children.length === 0 && node.position) {
         ctx.report({ message: `Empty: ${node.tag}`, span: node.position, node });
       }
-      return false;
     });
   },
 };

@@ -52,9 +52,10 @@ const html = (
 ## Demo: fetch remote content in a handler
 
 ```ts
-import { interpretTokensAsync, collectNodesAsync, createRuleset } from "yume-dsl-token-walker";
+import type { AsyncInterpretRuleset } from "yume-dsl-token-walker";
+import { interpretTokensAsync, collectNodesAsync } from "yume-dsl-token-walker";
 
-const ruleset = createRuleset<string, void>({
+const ruleset: AsyncInterpretRuleset<string, void> = {
   createText: (text) => text,
   interpret: async (token, helpers) => {
     if (token.type === "embed") {
@@ -76,7 +77,7 @@ const ruleset = createRuleset<string, void>({
     return { type: "unhandled" };
   },
   onUnhandled: "flatten",
-});
+};
 
 const nodes = await collectNodesAsync(
   interpretTokensAsync(tokens, ruleset, undefined),

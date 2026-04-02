@@ -123,7 +123,7 @@ try {
 } catch (error) {
     // 某条 lint 规则自己出错了
     // error.message 包含 rule id
-    // error.cause 是原始错误
+    // error.cause 是原始错误（当原始错误是 Error 实例时）
 }
 ```
 
@@ -140,11 +140,10 @@ const noEmptyTag: LintRule = {
     id: "no-empty-tag",
     severity: "warning",
     check: (ctx) => {
-        ctx.findAll(ctx.tree, (node) => {
+        ctx.walk(ctx.tree, (node) => {
             if (node.type === "inline" && node.children.length === 0 && node.position) {
                 ctx.report({message: `空标签: ${node.tag}`, span: node.position, node});
             }
-            return false;
         });
     },
 };

@@ -204,7 +204,7 @@ try {
     const diagnostics = lintStructural(source, { rules, failFast: true });
 } catch (error) {
     // error.message includes the rule id
-    // error.cause is the original error
+    // error.cause is the original error (when it was an Error instance)
 }
 ```
 

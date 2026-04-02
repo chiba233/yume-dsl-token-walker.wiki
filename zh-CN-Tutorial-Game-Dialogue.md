@@ -190,28 +190,29 @@ const subtitle = flattenText(tokens);
 如果 `speaker` handler 需要从 CDN 获取立绘：
 
 ```ts
-import { interpretTokensAsync, collectNodesAsync, createRuleset } from "yume-dsl-token-walker";
+import type { AsyncInterpretRuleset } from "yume-dsl-token-walker";
+import { interpretTokensAsync, collectNodesAsync } from "yume-dsl-token-walker";
 
-const asyncRuleset = createRuleset<DialogueCommand, void>({
+const asyncRuleset: AsyncInterpretRuleset<DialogueCommand, void> = {
     createText: (text) => ({ kind: "text", value: text }),
     interpret: async (token, helpers) => {
         if (token.type === "speaker") {
             const name = typeof token.arg === "string" ? token.arg : "???";
             // 这里可以 fetch 立绘 URL：
             // const portrait = await fetch(`/api/portraits/${name}`);
+            const children: DialogueCommand[] = [];
+            for await (const child of helpers.interpretChildren(token.value)) {
+                children.push(child);
+            }
             return {
                 type: "nodes",
-                nodes: [{
-                    kind: "speaker",
-                    name,
-                    children: Array.from(helpers.interpretChildren(token.value)),
-                }],
+                nodes: [{ kind: "speaker", name, children }],
             };
         }
         // ... 其他 handler
         return { type: "unhandled" };
     },
-});
+};
 
 const commands = await collectNodesAsync(
     interpretTokensAsync(parser.parse(dslSource), asyncRuleset, undefined),

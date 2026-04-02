@@ -181,7 +181,7 @@ try {
     const diagnostics = lintStructural(source, { rules, failFast: true });
 } catch (error) {
     // error.message 包含 rule id
-    // error.cause 是原始错误
+    // error.cause 是原始错误（当原始错误是 Error 实例时）
 }
 ```
 
