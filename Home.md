@@ -1,1 +1,70 @@
-Welcome to the yume-dsl-token-walker wiki!
+# yume-dsl-token-walker Wiki
+
+Zero-dependency operation layer for [yume-dsl-rich-text](https://github.com/chiba233/yumeDSL).
+Parser gives you trees — this package interprets, queries, lints, and slices them.
+
+[`yume-dsl-rich-text`](https://github.com/chiba233/yumeDSL) 的零依赖操作层。
+Parser 给你树——这个包负责解释、查询、lint、切片。
+
+> **200 KB benchmark (Kunpeng 920 / Node v24.14.0):** `nodeAtOffset` + `parseSlice` **~0.17 ms** (8000x faster than full re-parse). Interpret 10,000 tokens → HTML string in **~2 ms**. Lint 50 rules against a 200 KB document in **~45 ms**.
+
+---
+
+## English
+
+### API
+
+| Page | Description |
+|------|-------------|
+| [Interpret](en-Interpret) | Turn `TextToken[]` into HTML, VNodes, or any output you define. Sync + async, lazy generators, recursion-safe |
+| [Structural Query](en-Structural-Query) | Search and locate nodes in a `StructuralNode[]` tree — `findFirst`, `findAll`, `nodeAtOffset`, `enclosingNode` |
+| [Lint](en-Lint) | Validate DSL source with custom rules, report diagnostics, auto-fix with atomic edit application |
+| [Structural Slice](en-Structural-Slice) | Re-parse only a region of a large document — incremental editing pipeline with full position mapping |
+
+### Reference
+
+| Page | Description |
+|------|-------------|
+| [Error Handling & Safety](en-Error-Handling) | `onError` observer, error phases, recursion detection, circular reference safety |
+| [Exports](en-Exports) | Complete export reference — all functions, helpers, and types |
+
+---
+
+## 中文
+
+### API
+
+| 页面 | 说明 |
+|------|------|
+| [解释 API](zh-CN-Interpret) | 把 `TextToken[]` 变成 HTML、VNode 或任何你定义的输出。同步 + 异步，惰性 generator，递归安全 |
+| [结构查询](zh-CN-Structural-Query) | 在 `StructuralNode[]` 树里搜索和定位节点——`findFirst`、`findAll`、`nodeAtOffset`、`enclosingNode` |
+| [Lint](zh-CN-Lint) | 用自定义规则校验 DSL 源码，上报诊断结果，原子化自动修复 |
+| [结构切片](zh-CN-Structural-Slice) | 只重新解析大文档中的一个区域——增量编辑管线，完整位置映射 |
+
+### 参考
+
+| 页面 | 说明 |
+|------|------|
+| [错误处理与安全性](zh-CN-Error-Handling) | `onError` 观察者、错误阶段、递归检测、循环引用安全 |
+| [导出一览](zh-CN-Exports) | 完整导出参考——所有函数、辅助工具、类型 |
+
+---
+
+## Ecosystem / 生态
+
+```
+text ──▶ yume-dsl-rich-text (parse) ──▶ TextToken[] / StructuralNode[]
+                                              │
+                                  yume-dsl-token-walker
+                                   ├─ interpret  (TextToken[] → TNode[])
+                                   ├─ query      (StructuralNode[] search)
+                                   ├─ lint       (StructuralNode[] validation)
+                                   └─ slice      (region re-parse)
+```
+
+| Package | Role |
+|---------|------|
+| [`yume-dsl-rich-text`](https://github.com/chiba233/yumeDSL) | Parser — text to token tree |
+| **`yume-dsl-token-walker`** | Operations — interpret, query, lint, slice (this package) |
+| [`yume-dsl-shiki-highlight`](https://github.com/chiba233/yume-dsl-shiki-highlight) | Syntax highlighting — tokens or TextMate grammar |
+| [`yume-dsl-markdown-it`](https://github.com/chiba233/yume-dsl-markdown-it) | markdown-it plugin — DSL tags inside Markdown |
