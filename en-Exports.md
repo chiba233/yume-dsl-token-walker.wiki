@@ -46,12 +46,63 @@ Complete export reference. For detailed documentation, follow the links to indiv
 
 | Export | Kind | Description | Details |
 |--------|------|-------------|---------|
-| `interpretTextAsync` | function | Async parse + interpret | [Interpret](en-Interpret#async-api) |
-| `interpretTokensAsync` | function | Async token tree walk | [Interpret](en-Interpret#async-api) |
-| `fromAsyncHandlerMap` | helper | Async version of `fromHandlerMap` | [Interpret](en-Interpret#async-api) |
-| `wrapAsyncHandlers` | helper | Async version of `wrapHandlers` | [Interpret](en-Interpret#async-api) |
-| `collectNodesAsync` | helper | Collect `AsyncIterable` to array | [Interpret](en-Interpret#async-api) |
+| `interpretTextAsync` | function | Async parse + interpret | [Async Interpret](en-Async-Interpret) |
+| `interpretTokensAsync` | function | Async token tree walk | [Async Interpret](en-Async-Interpret) |
+| `fromAsyncHandlerMap` | helper | Async version of `fromHandlerMap` | [Async Interpret](en-Async-Interpret#async-helpers) |
+| `wrapAsyncHandlers` | helper | Async version of `wrapHandlers` | [Async Interpret](en-Async-Interpret#async-helpers) |
+| `collectNodesAsync` | helper | Collect `AsyncIterable` to array | [Async Interpret](en-Async-Interpret#async-helpers) |
 
 ## Types
 
-`InterpretRuleset`, `InterpretResult`, `ResolvedResult`, `InterpretHelpers`, `UnhandledStrategy`, `TokenHandler`, `TextResult`, `ParserLike`, `ParseOverrides`, `StructuralTagNode`, `StructuralVisitContext`, `StructuralPredicate`, `StructuralVisitor`, `LintRule`, `LintContext`, `LintOptions`, `Diagnostic`, `DiagnosticSeverity`, `Fix`, `TextEdit`, `ReportInfo`, `AsyncInterpretRuleset`, `AsyncInterpretResult`, `AsyncResolvedResult`, `AsyncInterpretHelpers`, `AsyncUnhandledStrategy`, `AsyncTokenHandler`, `Awaitable`
+### Interpret (sync)
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `InterpretRuleset<TNode, TEnv>` | The ruleset you pass to `interpretTokens` — `createText`, `interpret`, `onUnhandled?`, `onError?` | [Interpret](en-Interpret#interpretruleset) |
+| `InterpretResult<TNode>` | Return type of `interpret` — 5 variants: `nodes`, `text`, `flatten`, `unhandled`, `drop` | [Interpret](en-Interpret#your-interpret-function-returns-what) |
+| `ResolvedResult<TNode>` | `InterpretResult` minus `unhandled` — return type for `onUnhandled` strategy functions | [Interpret](en-Interpret#interpretruleset) |
+| `InterpretHelpers<TNode, TEnv>` | Object passed to `interpret` — `interpretChildren`, `flattenText`, `env` | [Interpret](en-Interpret#interprethelpers) |
+| `UnhandledStrategy<TNode, TEnv>` | `"throw" \| "flatten" \| "drop" \| function` — what to do with unhandled tokens | [Interpret](en-Interpret#onunhandled-strategy) |
+| `TokenHandler<TNode, TEnv>` | Shorthand for a single sync handler function: `(token, helpers) => ResolvedResult` | [Interpret](en-Interpret#helper-quick-reference) |
+| `TextResult` | `{ type: "text"; text: string }` — return type of `debugUnhandled`'s callback | [Interpret](en-Interpret#helper-quick-reference) |
+
+### Interpret (async)
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `AsyncInterpretRuleset<TNode, TEnv>` | Async version of `InterpretRuleset` — `interpret` can return `Promise` | [Async Interpret](en-Async-Interpret#asyncinterpretruleset) |
+| `AsyncInterpretResult<TNode>` | Like `InterpretResult` but `nodes` can be `AsyncIterable` | [Async Interpret](en-Async-Interpret#asyncinterpretresult) |
+| `AsyncResolvedResult<TNode>` | `AsyncInterpretResult` minus `unhandled` | [Async Interpret](en-Async-Interpret#type-reference) |
+| `AsyncInterpretHelpers<TNode, TEnv>` | Like `InterpretHelpers` but `interpretChildren` returns `AsyncIterable` | [Async Interpret](en-Async-Interpret#asyncinterprethelpers) |
+| `AsyncUnhandledStrategy<TNode, TEnv>` | Like `UnhandledStrategy` but callback can return `Awaitable` | [Async Interpret](en-Async-Interpret#asyncunhandledstrategy) |
+| `AsyncTokenHandler<TNode, TEnv>` | Shorthand for an async handler function | [Async Interpret](en-Async-Interpret#type-reference) |
+| `Awaitable<T>` | `T \| Promise<T>` — used throughout async API signatures | [Async Interpret](en-Async-Interpret#awaitable) |
+
+### Parser
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `ParserLike` | Any object with `parse(input, overrides?)` — `createParser(...)` satisfies this | [Structural Slice](en-Structural-Slice#parserlike) |
+| `ParseOverrides` | Options for `ParserLike.parse` — `trackPositions`, `baseOffset`, `tracker` | [Structural Slice](en-Structural-Slice#parseoverrides) |
+
+### Structural Query
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `StructuralTagNode` | `Extract<StructuralNode, { type: "inline" \| "raw" \| "block" }>` — narrowed tag node | [Structural Query](en-Structural-Query#type-reference) |
+| `StructuralVisitContext` | `{ parent, depth, index }` — context for predicates and visitors | [Structural Query](en-Structural-Query#structuralvisitcontext) |
+| `StructuralPredicate` | `(node, ctx) => boolean` — predicate for `findFirst` / `findAll` | [Structural Query](en-Structural-Query#type-reference) |
+| `StructuralVisitor` | `(node, ctx) => void` — visitor for `walkStructural` | [Structural Query](en-Structural-Query#type-reference) |
+
+### Lint
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `LintRule` | Rule interface — `id`, `severity?`, `check(ctx)` | [Lint](en-Lint#lintrule) |
+| `LintContext` | Context in `check` — `source`, `tree`, `report`, `findFirst`, `findAll`, `walk` | [Lint](en-Lint#lintcontext) |
+| `LintOptions` | Options for `lintStructural` — `rules`, `overrides?`, `parseOptions?`, `onRuleError?`, `failFast?` | [Lint](en-Lint#lintoptions) |
+| `Diagnostic` | Lint result — `ruleId`, `severity`, `message`, `span`, `node?`, `fix?` | [Lint](en-Lint#diagnostic) |
+| `DiagnosticSeverity` | `"error" \| "warning" \| "info" \| "hint"` | [Lint](en-Lint#diagnosticseverity) |
+| `Fix` | Auto-fix — `description`, `edits: TextEdit[]` | [Lint](en-Lint#fix--textedit) |
+| `TextEdit` | Source edit — `span: SourceSpan`, `newText: string` | [Lint](en-Lint#fix--textedit) |
+| `ReportInfo` | Argument to `ctx.report()` — `Diagnostic` minus `ruleId`, severity optional | [Lint](en-Lint#reportinfo) |

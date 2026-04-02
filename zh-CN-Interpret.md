@@ -288,46 +288,7 @@ const ruleset = createRuleset({
 
 ## 异步 API
 
-异步 API 和同步版语义完全一致——只是 `interpret` 可以 `await`，`interpretChildren` 返回 `AsyncIterable`。
-
-```ts
-import {interpretTextAsync, collectNodesAsync} from "yume-dsl-token-walker";
-
-const html = (
-    await collectNodesAsync(
-        interpretTextAsync("Hello $$bold(world)$$", parser, {
-            createText: (text) => text,
-            interpret: async (token, helpers) => {
-                if (token.type === "bold") {
-                    return {
-                        type: "nodes",
-                        nodes: (async function* () {
-                            yield "<b>";
-                            yield* helpers.interpretChildren(token.value);
-                            yield "</b>";
-                        })(),
-                    };
-                }
-                return {type: "unhandled"};
-            },
-        }, undefined),
-    )
-).join("");
-```
-
-**什么时候用异步版：**
-
-- handler 里需要 fetch 远程内容
-- handler 里查数据库
-- handler 里调异步渲染器（如 Shiki `codeToHtml`）
-
-**设计要点：**
-
-- `createText` 始终同步——文本包装是纯操作，不需要 async
-- `interpret` 和 `onUnhandled` 策略函数可以返回 `Promise`
-- `nodes` 可以是 `Iterable` 或 `AsyncIterable`——普通数组和 async generator 都行
-
-异步辅助函数：`fromAsyncHandlerMap`、`wrapAsyncHandlers`、`collectNodesAsync`——用法和同步版镜像。
+handler 里需要 `await`？请看独立的 **[异步解释 API](zh-CN-Async-Interpret)** 页面——完整 demo、设计要点、辅助函数、类型参考。
 
 ---
 
