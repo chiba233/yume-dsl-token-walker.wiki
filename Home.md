@@ -8,6 +8,10 @@ Parser 给你树——这个包负责解释、查询、lint、切片。
 
 > **200 KB benchmark (Kunpeng 920 / Node v24.14.0):** `nodeAtOffset` + `parseSlice` **~0.17 ms** (8000x faster than full re-parse). Interpret 10,000 tokens → HTML string in **~2 ms**. Lint 50 rules against a 200 KB document in **~45 ms**.
 
+Thanks to Claude and Codex for their tireless patience in iterating on the design and implementation with me.
+
+感谢 Claude 和 Codex 在设计与实现过程中不厌其烦地陪我反复打磨方案。
+
 ---
 
 ## English
