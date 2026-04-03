@@ -77,13 +77,14 @@ if (boldNode?.position) {
 
 | 步骤                          | 耗时            | 备注                     |
 |-----------------------------|---------------|------------------------|
-| 全量 `parseRichText`          | ~1382 ms      | 200 KB 的完整 handler 管线  |
-| 全量 `parseStructural` + 位置追踪 | ~40.9 ms      | 比 parseRichText 快 ~35x |
+| 全量 `parseRichText`          | ~33 ms        | 200 KB 的完整 handler 管线  |
+| 全量 `parseStructural` + 位置追踪 | ~40.9 ms      | 与 parseRichText 相当；仅结构扫描 |
 | `nodeAtOffset`（定位）          | ~0.14 ms      | 遍历缓存的结构树               |
 | **`parseSlice`（增量）**        | **~0.025 ms** | **只解析被编辑的 36 字符节点**    |
 | `buildPositionTracker`（重建）  | ~1.06 ms      | 只在换行变化时需要              |
 
-增量路径（定位 + 切片）= **~0.17 ms**——比全量 parseRichText **快约 8000x**。
+增量路径（定位 + 切片）= **~0.17 ms**——只重解析命中的局部区域。
+全量 `parseRichText` 本身已经很快（200 KB ≈ 33 ms）；`parseSlice` 适用于逐键实时编辑场景——只重新解析被编辑的节点，而不是每次都扫描整篇文档。
 `parseSlice` 的开销随切片大小增长，不随文档大小增长。
 
 ---
