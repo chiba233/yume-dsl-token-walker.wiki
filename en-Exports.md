@@ -27,6 +27,7 @@ Complete export reference. For detailed documentation, follow the links to indiv
 | `findAll` | function | DFS — all matching nodes | [Structural Query](en-Structural-Query#findall--all-matches) |
 | `walkStructural` | function | DFS — visit every node with context | [Structural Query](en-Structural-Query#walkstructural--visit-every-node) |
 | `nodeAtOffset` | function | Deepest node at source offset | [Structural Query](en-Structural-Query#nodeatoffset--deepest-node-at-position) |
+| `nodePathAtOffset` | function | Full path from root to deepest node at offset | [Structural Query](en-Structural-Query#nodepathatoffset--full-path-to-deepest-node) |
 | `enclosingNode` | function | Deepest tag node at source offset | [Structural Query](en-Structural-Query#enclosingnode--deepest-tag-at-position) |
 
 ## Lint

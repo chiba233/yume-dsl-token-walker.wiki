@@ -22,7 +22,7 @@ Thanks to Claude and Codex for their tireless patience in iterating on the desig
 |-----------------------------------------|----------------------------------------------------------------------------------------------------------------|
 | [Interpret](en-Interpret)               | Turn `TextToken[]` into HTML, VNodes, or any output you define. Sync, lazy generators, recursion-safe          |
 | [Async Interpret](en-Async-Interpret)   | Same as Interpret but handlers can `await` — for fetch, database, async renderers                              |
-| [Structural Query](en-Structural-Query) | Search and locate nodes in a `StructuralNode[]` tree — `findFirst`, `findAll`, `nodeAtOffset`, `enclosingNode` |
+| [Structural Query](en-Structural-Query) | Search and locate nodes in a `StructuralNode[]` tree — `findFirst`, `findAll`, `nodeAtOffset`, `nodePathAtOffset`, `enclosingNode` |
 | [Lint](en-Lint)                         | Validate DSL source with custom rules, report diagnostics, auto-fix with atomic edit application               |
 | [Structural Slice](en-Structural-Slice) | Re-parse only a region of a large document — incremental editing pipeline with full position mapping           |
 
@@ -51,7 +51,7 @@ Thanks to Claude and Codex for their tireless patience in iterating on the desig
 |-----------------------------------|--------------------------------------------------------------------------------------|
 | [解释 API](zh-CN-Interpret)         | 把 `TextToken[]` 变成 HTML、VNode 或任何你定义的输出。同步，惰性 generator，递归安全                         |
 | [异步解释 API](zh-CN-Async-Interpret) | 和解释 API 相同，但 handler 可以 `await`——适用于 fetch、数据库、异步渲染器                                 |
-| [结构查询](zh-CN-Structural-Query)    | 在 `StructuralNode[]` 树里搜索和定位节点——`findFirst`、`findAll`、`nodeAtOffset`、`enclosingNode` |
+| [结构查询](zh-CN-Structural-Query)    | 在 `StructuralNode[]` 树里搜索和定位节点——`findFirst`、`findAll`、`nodeAtOffset`、`nodePathAtOffset`、`enclosingNode` |
 | [Lint](zh-CN-Lint)                | 用自定义规则校验 DSL 源码，上报诊断结果，原子化自动修复                                                       |
 | [结构切片](zh-CN-Structural-Slice)    | 只重新解析大文档中的一个区域——增量编辑管线，完整位置映射                                                        |
 

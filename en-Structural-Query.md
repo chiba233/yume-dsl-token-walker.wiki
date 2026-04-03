@@ -113,6 +113,29 @@ Returns `undefined` if no node contains the offset or if positions were not trac
 
 ---
 
+## nodePathAtOffset — full path to deepest node
+
+Returns the full path from the outermost node to the deepest node containing the given offset, as `StructuralNode[]`. The last element is the same node `nodeAtOffset` would return.
+
+Useful for editor breadcrumbs, context-aware completion, and nesting level display.
+
+```ts
+import {parseStructural} from "yume-dsl-rich-text";
+import {nodePathAtOffset} from "yume-dsl-token-walker";
+
+const source = "Hello $$bold($$italic(world)$$)$$!";
+const tree = parseStructural(source, {trackPositions: true});
+
+const path = nodePathAtOffset(tree, 22);
+// path[0].type === "inline", path[0].tag === "bold"   — outermost
+// path[1].type === "inline", path[1].tag === "italic"  — middle
+// path[2].type === "text",   path[2].value === "world" — deepest
+```
+
+Returns an empty array if no node contains the offset or positions are absent.
+
+---
+
 ## enclosingNode — deepest tag at position
 
 Find the deepest tag node (inline / raw / block) enclosing a source offset. Skips text, escape, and separator nodes.

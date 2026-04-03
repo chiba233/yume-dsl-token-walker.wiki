@@ -111,6 +111,29 @@ const node = nodeAtOffset(tree, 14); // offset 14 在 "world" 里面
 
 ---
 
+## nodePathAtOffset——完整路径
+
+返回从最外层到最深命中节点的完整路径（`StructuralNode[]`）。最后一个元素和 `nodeAtOffset` 的返回值相同。
+
+适用于编辑器面包屑、上下文补全、嵌套层级显示。
+
+```ts
+import {parseStructural} from "yume-dsl-rich-text";
+import {nodePathAtOffset} from "yume-dsl-token-walker";
+
+const source = "Hello $$bold($$italic(world)$$)$$!";
+const tree = parseStructural(source, {trackPositions: true});
+
+const path = nodePathAtOffset(tree, 22);
+// path[0].type === "inline", path[0].tag === "bold"   — 最外层
+// path[1].type === "inline", path[1].tag === "italic"  — 中间层
+// path[2].type === "text",   path[2].value === "world" — 最深层
+```
+
+没有节点包含该偏移量或缺少 position 时，返回空数组。
+
+---
+
 ## enclosingNode——最深标签定位
 
 找到包围给定偏移量的最深标签节点（inline / raw / block）。跳过 text、escape、separator。

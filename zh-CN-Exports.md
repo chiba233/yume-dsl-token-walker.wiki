@@ -27,6 +27,7 @@
 | `findAll` | 函数 | DFS——所有匹配节点 | [结构查询](zh-CN-Structural-Query#findall所有匹配) |
 | `walkStructural` | 函数 | DFS——带上下文访问每个节点 | [结构查询](zh-CN-Structural-Query#walkstructural遍历每个节点) |
 | `nodeAtOffset` | 函数 | 按偏移量定位最深节点 | [结构查询](zh-CN-Structural-Query#nodeatoffset最深节点定位) |
+| `nodePathAtOffset` | 函数 | 从根到最深命中节点的完整路径 | [结构查询](zh-CN-Structural-Query#nodepathatoffset完整路径) |
 | `enclosingNode` | 函数 | 按偏移量定位最深标签节点 | [结构查询](zh-CN-Structural-Query#enclosingnode最深标签定位) |
 
 ## Lint
