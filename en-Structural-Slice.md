@@ -76,7 +76,7 @@ Environment: Kunpeng 920 aarch64 / Node v24.14.0 — 3 rounds x 5 iterations, av
 | Step | Time | Notes |
 |------|------|-------|
 | Full `parseRichText` | ~24 ms | Full handler pipeline on 200 KB |
-| Full `parseStructural` + tracking | ~40.9 ms | Comparable to parseRichText; structural-only scan |
+| Full `parseStructural` + tracking | ~31 ms | Comparable to parseRichText; structural-only scan |
 | `nodeAtOffset` (locate) | ~0.14 ms | Traverse cached structural tree |
 | **`parseSlice` (incremental)** | **~0.025 ms** | **Parse only the 36-char edited node** |
 | `buildPositionTracker` (rebuild) | ~1.06 ms | Only needed when newlines change |
