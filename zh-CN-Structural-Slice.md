@@ -77,7 +77,7 @@ if (boldNode?.position) {
 
 | 步骤                          | 耗时            | 备注                     |
 |-----------------------------|---------------|------------------------|
-| 全量 `parseRichText`          | ~33 ms        | 200 KB 的完整 handler 管线  |
+| 全量 `parseRichText`          | ~24 ms        | 200 KB 的完整 handler 管线  |
 | 全量 `parseStructural` + 位置追踪 | ~40.9 ms      | 与 parseRichText 相当；仅结构扫描 |
 | `nodeAtOffset`（定位）          | ~0.14 ms      | 遍历缓存的结构树               |
 | **`parseSlice`（增量）**        | **~0.025 ms** | **只解析被编辑的 36 字符节点**    |

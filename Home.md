@@ -6,7 +6,7 @@ Parser gives you trees — this package interprets, queries, lints, and slices t
 [`yume-dsl-rich-text`](https://github.com/chiba233/yumeDSL) 的零依赖操作层。
 Parser 给你树——这个包负责解释、查询、lint、切片。
 
-> **200 KB benchmark (Kunpeng 920 / Node v24.14.0):** full `parseRichText` ~33 ms, `parseStructural` ~29 ms — already fast. `nodeAtOffset` + `parseSlice` **~0.17 ms** — only reparses the touched region. Interpret 10,000 tokens → HTML string in **~2 ms**. Lint 50 rules against a 200 KB document in **~45 ms**.
+> **200 KB benchmark (Kunpeng 920 / Node v24.14.0):** full `parseRichText` ~24 ms, `parseStructural` ~21 ms — already fast. `nodeAtOffset` + `parseSlice` **~0.17 ms** — only reparses the touched region. Interpret 10,000 tokens → HTML string in **~2 ms**. Lint 50 rules against a 200 KB document in **~45 ms**.
 
 Thanks to Claude and Codex for their tireless patience in iterating on the design and implementation with me.
 

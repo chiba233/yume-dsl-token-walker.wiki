@@ -75,14 +75,14 @@ Environment: Kunpeng 920 aarch64 / Node v24.14.0 — 3 rounds x 5 iterations, av
 
 | Step | Time | Notes |
 |------|------|-------|
-| Full `parseRichText` | ~33 ms | Full handler pipeline on 200 KB |
+| Full `parseRichText` | ~24 ms | Full handler pipeline on 200 KB |
 | Full `parseStructural` + tracking | ~40.9 ms | Comparable to parseRichText; structural-only scan |
 | `nodeAtOffset` (locate) | ~0.14 ms | Traverse cached structural tree |
 | **`parseSlice` (incremental)** | **~0.025 ms** | **Parse only the 36-char edited node** |
 | `buildPositionTracker` (rebuild) | ~1.06 ms | Only needed when newlines change |
 
 Incremental path (locate + slice) = **~0.17 ms** — only reparses the touched region.
-Full `parseRichText` is already fast (~33 ms for 200 KB); `parseSlice` is for keystroke-level real-time editing where you want to reparse only the edited node, not the entire document.
+Full `parseRichText` is already fast (~24 ms for 200 KB); `parseSlice` is for keystroke-level real-time editing where you want to reparse only the edited node, not the entire document.
 `parseSlice` cost scales with the slice size, not the document size.
 
 ---
