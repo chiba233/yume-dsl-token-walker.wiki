@@ -11,6 +11,9 @@
 - 你想渲染特定区域而不需要为全文解析付代价
 - 你需要 `TextToken[]` 的位置信息指向原始文档
 
+当上游启用 implicit inline shorthand 时，`parseSlice` 具备 shorthand 感知回退：
+若直接按 span 解析在隐式简写 inline 区间退化为纯文本回显，会在可用时回退重解析其父级包围标签 span。
+
 ---
 
 ## Demo：增量编辑管线
@@ -116,6 +119,7 @@ const parseSlice: (
 ```ts
 interface ParserLike {
     parse: (input: string, overrides?: ParseOverrides) => TextToken[];
+    structural?: (input: string, overrides?: ParseOverrides) => StructuralNode[];
 }
 ```
 

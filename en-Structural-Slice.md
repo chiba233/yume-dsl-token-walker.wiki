@@ -9,6 +9,10 @@ Re-parse only a region of a large document instead of the whole thing. `parseStr
 - You want to render a specific region without paying for a full parse
 - You need `TextToken[]` with positions that point back to the original document
 
+When implicit inline shorthand is enabled upstream, `parseSlice` is shorthand-aware:
+if direct span parse degenerates to plain-text echo on an implicit shorthand inline span,
+it reparses the enclosing parent tag span (when available).
+
 ---
 
 ## Demo: incremental editing pipeline
@@ -114,6 +118,7 @@ Position tracking is always enabled. `baseOffset` is derived from `span.start.of
 ```ts
 interface ParserLike {
   parse: (input: string, overrides?: ParseOverrides) => TextToken[];
+  structural?: (input: string, overrides?: ParseOverrides) => StructuralNode[];
 }
 ```
 

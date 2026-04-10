@@ -35,6 +35,8 @@ if (tag) {
 
 `enclosingNode` 跳过 text/escape/separator 节点，只返回标签节点（inline / raw / block）——你可以直接访问 `.tag`、`.children`、
 `.args`，不需要额外的类型守卫。
+当上游启用 `implicitInlineShorthand` 时，它还会跳过标记为 `implicitInlineShorthand: true`
+的 inline 节点，让光标命中优先落到可独立切片的外层标签。
 
 ---
 
@@ -137,6 +139,7 @@ const path = nodePathAtOffset(tree, 22);
 ## enclosingNode——最深标签定位
 
 找到包围给定偏移量的最深标签节点（inline / raw / block）。跳过 text、escape、separator。
+同时跳过 `implicitInlineShorthand === true` 的 inline 节点。
 
 返回类型是 `StructuralTagNode | undefined`——已经收窄过了，`.tag`、`.children`、`.args` 直接可用，不需要类型守卫。
 

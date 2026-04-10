@@ -36,6 +36,9 @@ if (tag) {
 
 `enclosingNode` skips text/escape/separator nodes and returns only tag nodes (inline / raw / block) — you can access
 `.tag`, `.children`, `.args` directly without extra type guards.
+When implicit inline shorthand is enabled upstream (`implicitInlineShorthand` in `yume-dsl-rich-text`),
+inline nodes marked with `implicitInlineShorthand: true` are skipped as enclosing targets, so cursor
+targeting prefers independently sliceable outer tags.
 
 ---
 
@@ -139,6 +142,7 @@ Returns an empty array if no node contains the offset or positions are absent.
 ## enclosingNode — deepest tag at position
 
 Find the deepest tag node (inline / raw / block) enclosing a source offset. Skips text, escape, and separator nodes.
+Also skips inline nodes flagged as implicit shorthand (`implicitInlineShorthand === true`).
 
 Return type is `StructuralTagNode | undefined` — already narrowed, so `.tag`, `.children`, `.args` are directly
 accessible without type guards.
