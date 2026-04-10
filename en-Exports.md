@@ -43,6 +43,16 @@ Complete export reference. For detailed documentation, follow the links to indiv
 |--------|------|-------------|---------|
 | `parseSlice` | function | Re-parse a region with position mapping | [Structural Slice](en-Structural-Slice) |
 
+## Incremental Sugar
+
+| Export | Kind | Description | Details |
+|--------|------|-------------|---------|
+| `toSliceEdit` | function | Convert `SourceSpan` to `IncrementalEdit` | [Incremental Sugar](en-Incremental-Sugar#tosliceeditspan-newtext) |
+| `replaceSliceText` | function | Pure string replace by span offsets | [Incremental Sugar](en-Incremental-Sugar#replaceslicetextsource-span-newtext) |
+| `createSliceSession` | function | Create an incremental session | [Incremental Sugar](en-Incremental-Sugar#createslicesessionsource-options-sessionoptions) |
+| `applyIncrementalEditBySpan` | function | Apply span edit to session | [Incremental Sugar](en-Incremental-Sugar#applyincrementaleditbyspansession-span-newtext-options) |
+
+
 ## Asynchronous
 
 | Export | Kind | Description | Details |
@@ -85,6 +95,13 @@ Complete export reference. For detailed documentation, follow the links to indiv
 |------|-----------|---------|
 | `ParserLike` | Any object with `parse(input, overrides?)` — `createParser(...)` satisfies this | [Structural Slice](en-Structural-Slice#parserlike) |
 | `ParseOverrides` | Options for `ParserLike.parse` — `trackPositions`, `baseOffset`, `tracker` | [Structural Slice](en-Structural-Slice#parseoverrides) |
+
+### Incremental Sugar
+
+| Type | What it is | Details |
+|------|-----------|---------|
+| `SliceSession` | Stateful incremental session — `getDocument`, `applyEdit`, `rebuild` | [Incremental Sugar](en-Incremental-Sugar#slicesession) |
+| `SliceSessionApplyResult` | Result of `applyEdit` — `doc`, `mode`, `fallbackReason?` | [Incremental Sugar](en-Incremental-Sugar#slicesessionapplyresult) |
 
 ### Structural Query
 

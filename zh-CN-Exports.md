@@ -43,6 +43,16 @@
 |------|------|------|------|
 | `parseSlice` | 函数 | 局部重解析 + 位置映射 | [结构切片](zh-CN-Structural-Slice) |
 
+## 增量语法糖
+
+| 导出 | 类别 | 说明 | 详情 |
+|------|------|------|------|
+| `toSliceEdit` | 函数 | 将 `SourceSpan` 转为 `IncrementalEdit` | [增量语法糖](zh-CN-Incremental-Sugar#tosliceeditspan-newtext) |
+| `replaceSliceText` | 函数 | 按 span 偏移量做纯字符串替换 | [增量语法糖](zh-CN-Incremental-Sugar#replaceslicetextsource-span-newtext) |
+| `createSliceSession` | 函数 | 创建增量 session | [增量语法糖](zh-CN-Incremental-Sugar#createslicesessionsource-options-sessionoptions) |
+| `applyIncrementalEditBySpan` | 函数 | 对 session 应用 span 编辑 | [增量语法糖](zh-CN-Incremental-Sugar#applyincrementaleditbyspansession-span-newtext-options) |
+
+
 ## 异步
 
 | 导出 | 类别 | 说明 | 详情 |
@@ -85,6 +95,13 @@
 |------|--------|------|
 | `ParserLike` | 任何有 `parse(input, overrides?)` 的对象——`createParser(...)` 满足此接口 | [结构切片](zh-CN-Structural-Slice#parserlike) |
 | `ParseOverrides` | `ParserLike.parse` 的选项——`trackPositions`、`baseOffset`、`tracker` | [结构切片](zh-CN-Structural-Slice#parseoverrides) |
+
+### 增量语法糖
+
+| 类型 | 是什么 | 详情 |
+|------|--------|------|
+| `SliceSession` | 有状态增量 session——`getDocument`、`applyEdit`、`rebuild` | [增量语法糖](zh-CN-Incremental-Sugar#slicesession) |
+| `SliceSessionApplyResult` | `applyEdit` 的返回值——`doc`、`mode`、`fallbackReason?` | [增量语法糖](zh-CN-Incremental-Sugar#slicesessionapplyresult) |
 
 ### 结构查询
 
