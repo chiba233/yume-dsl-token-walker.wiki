@@ -41,7 +41,7 @@ Complete export reference. For detailed documentation, follow the links to indiv
 
 | Export | Kind | Description | Details |
 |--------|------|-------------|---------|
-| `parseSlice` | function | Re-parse a region with position mapping | [Structural Slice](en-Structural-Slice) |
+| `parseSlice` | function | Re-parse a region with position mapping (optional `fullTree` for shorthand fallback optimization) | [Structural Slice](en-Structural-Slice) |
 
 ## Incremental Sugar
 

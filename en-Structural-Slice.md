@@ -93,7 +93,7 @@ Full `parseRichText` is already fast (~24 ms for 200 KB); `parseSlice` is for ke
 
 ## API reference
 
-### `parseSlice(fullText, span, parser, tracker?)`
+### `parseSlice(fullText, span, parser, tracker?, fullTree?)`
 
 ```ts
 const parseSlice: (
@@ -101,6 +101,7 @@ const parseSlice: (
   span: SourceSpan,
   parser: ParserLike,
   tracker?: PositionTracker,
+  fullTree?: StructuralNode[],
 ) => TextToken[];
 ```
 
@@ -110,6 +111,7 @@ const parseSlice: (
 | `span` | Region to parse — typically `StructuralNode.position` |
 | `parser` | A parser with `parse(input, overrides?)` |
 | `tracker` | Optional tracker from `buildPositionTracker(fullText)` for correct `line`/`column` |
+| `fullTree` | Optional precomputed structural tree for shorthand fallback optimization |
 
 Position tracking is always enabled. `baseOffset` is derived from `span.start.offset`.
 

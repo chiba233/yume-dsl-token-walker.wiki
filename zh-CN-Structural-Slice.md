@@ -94,7 +94,7 @@ if (boldNode?.position) {
 
 ## API 参考
 
-### `parseSlice(fullText, span, parser, tracker?)`
+### `parseSlice(fullText, span, parser, tracker?, fullTree?)`
 
 ```ts
 const parseSlice: (
@@ -102,6 +102,7 @@ const parseSlice: (
     span: SourceSpan,
     parser: ParserLike,
     tracker?: PositionTracker,
+    fullTree?: StructuralNode[],
 ) => TextToken[];
 ```
 
@@ -111,6 +112,7 @@ const parseSlice: (
 | `span`     | 要解析的区域——通常是 `StructuralNode.position`                                  |
 | `parser`   | 带 `parse(input, overrides?)` 方法的解析器                                    |
 | `tracker`  | 可选。来自 `buildPositionTracker(fullText)` 的 tracker，用于正确的 `line`/`column` |
+| `fullTree` | 可选。用于 shorthand 回退优化的预计算结构树 |
 
 位置追踪始终启用。`baseOffset` 自动从 `span.start.offset` 派生。
 

@@ -41,7 +41,7 @@
 
 | 导出 | 类别 | 说明 | 详情 |
 |------|------|------|------|
-| `parseSlice` | 函数 | 局部重解析 + 位置映射 | [结构切片](zh-CN-Structural-Slice) |
+| `parseSlice` | 函数 | 局部重解析 + 位置映射（可选 `fullTree` 用于 shorthand 回退优化） | [结构切片](zh-CN-Structural-Slice) |
 
 ## 增量语法糖
 
